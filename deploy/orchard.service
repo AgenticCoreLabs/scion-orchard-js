@@ -1,0 +1,19 @@
+[Unit]
+Description=Scion-Orchard Server (Node.js 24)
+After=network-online.target
+
+[Service]
+Type=simple
+User=orchard
+Group=orchard
+# The server stops when its input ends, so "sleep" keeps the input open.
+ExecStart=/bin/bash -c 'exec /usr/bin/node --disallow-code-generation-from-strings /opt/scion-orchard/bin/orchard.mjs --store /var/lib/orchard/store server start --host 127.0.0.1 --port 4770 < <(exec sleep infinity)'
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ReadWritePaths=/var/lib/orchard
+
+[Install]
+WantedBy=multi-user.target
